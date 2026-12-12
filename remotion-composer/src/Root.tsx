@@ -1,4 +1,5 @@
 import { Composition, CalculateMetadataFunction } from "remotion";
+import { AlexanderShort, FPS as ALEX_FPS, TOTAL_SECONDS as ALEX_SECONDS } from "./AlexanderShort";
 import { Explainer, ExplainerProps } from "./Explainer";
 import {
   CinematicRenderer,
@@ -136,6 +137,14 @@ const calculateMetadata: CalculateMetadataFunction<ExplainerProps> = async ({
 export const Root: React.FC = () => {
   return (
     <>
+      <Composition
+        id="AlexanderShort"
+        component={AlexanderShort}
+        durationInFrames={Math.round(ALEX_SECONDS * ALEX_FPS)}
+        fps={ALEX_FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Explainer"
         component={Explainer}
