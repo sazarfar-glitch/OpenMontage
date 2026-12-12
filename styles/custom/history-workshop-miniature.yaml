@@ -1,0 +1,134 @@
+# The History Workshop — house style playbook
+# Tilt-shift miniature reconstructions of historical engineering and civilization.
+# Main visuals are generated in Higgsfield (outside OpenMontage); this playbook drives
+# narration, subtitles, motion graphics, music and the 9:16 / 16:9 exports in the
+# hybrid and documentary-montage pipelines.
+
+identity:
+  name: "History Workshop Miniature"
+  category: cinematic
+  mood: curious, precise, warm, quietly awe-struck
+  pace: fast  # Shorts; long-form runs "moderate"
+  best_for: "Shorts (25-35 s) and 6-10 min documentaries about how historical engineering worked"
+
+visual_language:
+  color_palette:
+    primary: ["#C8962E", "#E0B654"]     # brass: dimension lines, numbers, key labels
+    accent: ["#D2452B", "#2F6F8F"]      # signal red = the problem / force; blueprint blue = water, flow, diagrams
+    background: "#14181F"               # workshop slate for cards and diagram plates
+    text: "#FFFFFF"
+    muted: "#EFE6D2"                    # parchment for archival frames, dates, sources
+  composition: >-
+    High-angle (30-50 degree) look-down on a miniature diorama, subject in the sharp
+    tilt-shift band across the middle third; in 9:16 the subject sits between 25% and 60%
+    of frame height so captions and UI never cover it.
+  texture: >-
+    Real-model materials: matte painted plastic, balsa wood, resin water with gloss,
+    flocked grass, tiny hand-painted figures. Light film grain (2-3%). No plastic AI sheen.
+
+typography:
+  headings:
+    font: "Oswald"
+    weight: 700
+    tracking: "0.01em"
+  body:
+    font: "Inter"
+    weight: 600
+    line_height: 1.3
+  stat_card:
+    font: "Oswald"
+    weight: 700
+    size_multiplier: 3.0
+  scale_system: "major_third"
+  weight_matrix:
+    title: 700
+    heading: 700
+    body: 600
+    caption: 800
+
+motion:
+  transitions: [hard-cut, match-cut, push-in, whip-pan]
+  animation_style: "mechanical ease (ease-out, no bounce); dimension lines draw on like a technical drawing"
+  pacing_rules:
+    min_scene_hold_seconds: 1.2
+    max_scene_hold_seconds: 3.5
+    text_card_hold_seconds: 2.0
+    stat_card_hold_seconds: 1.8
+    transition_duration_seconds: 0.25
+  entrance: "draw-on (stroke reveal) for lines and labels, 0.3 s; numbers count up"
+  exit: "hard cut"
+
+audio:
+  voice_style: >-
+    Single English narrator, mid-low pitch, calm authority with curiosity; 170-185 WPM in
+    Shorts, 145-160 WPM in long-form; first word lands on frame 1; no 'welcome back'.
+  music_mood: "low-key cinematic pulse with mechanical/clockwork percussion, 90-110 BPM"
+  music_volume: 0.08
+  sfx_style: "diegetic miniature foley: water rush, wood creak, gear clicks, chain clank, crowd murmur"
+  ducking_threshold_db: -3
+  voice_variation_allowed: false
+
+asset_generation:
+  image_prompt_prefix: >-
+    tilt-shift miniature diorama photograph, handcrafted scale model,
+    high-angle view, shallow depth of field with a sharp horizontal focus band,
+    warm late-afternoon sunlight from the left, soft realistic shadows,
+    slightly lifted saturation, real model materials,
+  image_negative_prompt: >-
+    text, letters, watermark, logo, modern cars or objects in a historical scene,
+    cartoon, anime, plastic CGI sheen, extra limbs, distorted faces close-up,
+    fisheye, eye-level camera, flat lighting, oversaturated neon
+  diagram_style: "blueprint line art on slate (#14181F), brass dimension lines, one red force arrow"
+  consistency_anchors:
+    - "Always high-angle look-down, never eye level"
+    - "Warm key light from the left, golden-hour colour temperature"
+    - "Tilt-shift focus band across the subject; top and bottom of frame blurred"
+    - "Water is glossy resin blue-green; skies rarely shown"
+    - "Human figures are tiny painted figures, never close-up faces"
+    - "Brass dimension line + number is the channel's signature overlay"
+  scene_type: "image_to_video"
+
+overlays:
+  stat_card:
+    bg: "#14181FE6"
+    border: "#C8962E"
+    radius: 4
+    shadow: "0 2px 10px rgba(0,0,0,0.35)"
+  key_term:
+    bg: "#C8962E"
+    text: "#14181F"
+    radius: 2
+  section_title:
+    bg: "#14181F"
+    text: "#EFE6D2"
+
+quality_rules:
+  - "Frame 1 shows the core event in motion; no logo, workshop or greeting"
+  - "Every number on screen uses the brass dimension-line overlay"
+  - "Captions: Inter 800, white with 6 px black stroke, max 2 lines, 3-5 words per line, inside the 900x1400 safe zone"
+  - "One red element per frame at most (the force or the problem)"
+  - "Shorts: a visual change every 1.5-3 s; long-form: re-hook every 60-90 s"
+  - "No AI text inside generated images; all text is added in OpenMontage"
+  - "Realistic AI reconstructions are disclosed as altered/synthetic content on upload"
+
+taste_profile:
+  design_read: "A museum-quality scale model explained by a calm engineer: tactile, precise, warm, never hype."
+  visual_variance: 4
+  motion_intensity: 6
+  information_density: 4
+  palette_discipline: "Slate base, brass for measurements, one red for force, blue only for water/flow."
+  layout_variation: "Alternate miniature wide, miniature detail, and blueprint cutaway plates."
+  reference_strategy: "Lock one reference still per location in Higgsfield before generating clips."
+  anti_patterns:
+    - "Workshop intro or 'welcome back' opener"
+    - "Generic AI-purple gradients"
+    - "Eye-level photoreal shots that lose the miniature read"
+  quality_gates:
+    - "Muted viewer understands the event from frame 1 alone"
+
+chart_palette: ["#C8962E", "#2F6F8F", "#D2452B", "#EFE6D2", "#7A8B5B"]
+
+color_rules:
+  harmony_type: "complementary"
+  contrast_validation: true
+  colorblind_safe: true
