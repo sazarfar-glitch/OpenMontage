@@ -19,9 +19,12 @@ visual_language:
     text: "#FFFFFF"
     muted: "#EFE6D2"                    # parchment for archival frames, dates, sources
   composition: >-
-    High-angle (30-50 degree) look-down on a miniature diorama, subject in the sharp
-    tilt-shift band across the middle third; in 9:16 the subject sits between 25% and 60%
-    of frame height so captions and UI never cover it.
+    Fixed camera for every shot: far away and high above (60-75 degree look-down, like
+    from a rooftop or helicopter), wide establishing view, every figure only 3-5% of frame
+    height. Subject in the thin sharp tilt-shift band across the middle; top and bottom
+    quarters strongly blurred. Interiors are roofless cutaway models seen from above (no
+    ceiling, surrounding ground visible). In 9:16 the subject sits between 25% and 60% of
+    frame height so captions and UI never cover it.
   texture: >-
     Real-model materials: matte painted plastic, balsa wood, resin water with gloss,
     flocked grass, tiny hand-painted figures. Light film grain (2-3%). No plastic AI sheen.
@@ -70,17 +73,25 @@ audio:
 
 asset_generation:
   image_prompt_prefix: >-
-    tilt-shift miniature diorama photograph, handcrafted scale model,
-    high-angle view, shallow depth of field with a sharp horizontal focus band,
-    warm late-afternoon sunlight from the left, soft realistic shadows,
-    slightly lifted saturation, real model materials,
+    tilt-shift miniature photograph of a real handcrafted scale-model diorama,
+    shot from far away and high above (camera 60-75 degrees looking down, like from a
+    rooftop or a helicopter), wide establishing view where the whole scene is visible and
+    every person is tiny (each figure only about 3-5 percent of the frame height),
+    strong tilt-shift blur on the top quarter and bottom quarter of the frame with one
+    thin sharp horizontal focus band across the middle, toy-like look with slightly
+    boosted saturation and contrast, warm late-afternoon sunlight from the left with
+    crisp small shadows, real model materials (matte painted plastic, balsa wood,
+    flocked grass, resin water, tiny hand-painted figures), light film grain,
+    indoor scenes built as a roofless cutaway model seen from above,
   image_negative_prompt: >-
     text, letters, watermark, logo, modern cars or objects in a historical scene,
     cartoon, anime, plastic CGI sheen, extra limbs, distorted faces close-up,
-    fisheye, eye-level camera, flat lighting, oversaturated neon
+    fisheye, eye-level camera, low camera angle, close-up framing, visible ceiling,
+    flat lighting, oversaturated neon
   diagram_style: "blueprint line art on slate (#14181F), brass dimension lines, one red force arrow"
   consistency_anchors:
-    - "Always high-angle look-down, never eye level"
+    - "Same camera every shot: far away, 60-75 degrees looking down, figures 3-5% of frame height; never low or eye level"
+    - "Interiors are roofless cutaway models seen from above, never a camera inside the room"
     - "Warm key light from the left, golden-hour colour temperature"
     - "Tilt-shift focus band across the subject; top and bottom of frame blurred"
     - "Water is glossy resin blue-green; skies rarely shown"
