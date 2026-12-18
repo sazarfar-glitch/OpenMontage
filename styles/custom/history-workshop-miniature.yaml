@@ -51,7 +51,14 @@ typography:
 
 motion:
   transitions: [hard-cut, match-cut, push-in, whip-pan]
-  animation_style: "mechanical ease (ease-out, no bounce); dimension lines draw on like a technical drawing"
+  animation_style: >-
+    mechanical ease (ease-out, no bounce); dimension lines draw on like a technical drawing.
+    NO SHAKE, EVER: still-image camera moves must be sub-pixel smooth. Resample every frame
+    from the full image with a float crop box and bicubic filtering (e.g. PIL
+    Image.transform EXTENT) and smoothstep easing. Never use ffmpeg zoompan (it rounds the
+    crop to whole pixels and jitters). Gentle moves only: zoom at most 8% and pan at most
+    2.5% of frame width per shot. Before delivery, measure frame-to-frame motion with phase
+    correlation; the change in shift between frames must stay under 0.05 px.
   pacing_rules:
     min_scene_hold_seconds: 1.2
     max_scene_hold_seconds: 3.5
@@ -96,6 +103,7 @@ asset_generation:
     - "Tilt-shift focus band across the subject; top and bottom of frame blurred"
     - "Water is glossy resin blue-green; skies rarely shown"
     - "Human figures are tiny painted figures, never close-up faces"
+    - "Camera moves are slow and perfectly smooth; any visible shake is a reject"
     - "Brass dimension line + number is the channel's signature overlay"
   scene_type: "image_to_video"
 
